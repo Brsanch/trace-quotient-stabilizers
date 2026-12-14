@@ -1,0 +1,19 @@
+GF(32) no split separable octic of the required shape
+parity equations rank=136 nullity=56
+n=30 block endomorphism dimension=1
+n=30 raw=24 final=24 k=18 support=[2, 3, 4, 5, 6, 7] cut=21
+n=31 block endomorphism dimension=1
+n=31 raw=24 final=24 k=19 support=[1, 2, 3, 4, 5, 6] cut=22
+n=32 block endomorphism dimension=1
+n=32 raw=24 final=24 k=20 support=[0, 1, 2, 3, 4, 5] cut=21
+GF(128) r=7 scalar=16 U=[0, 30, 46, 48, 76, 82, 98, 124]
+n=126 raw=48 final=48 k=110 support=[1, 2, 3, 4, 26, 28, 29, 31] cut=45
+GF(128) r=8 scalar=29 U=[0, 30, 46, 48, 76, 82, 98, 124]
+  extra check (site, representative) [(2, 77), (3, 43), (4, 53), (5, 33), (6, 2), (7, 41), (8, 43), (9, 67), (10, 47)]
+  extra check (site, representative) [(12, 18), (13, 25), (14, 46), (15, 51), (16, 76), (17, 66), (18, 2), (19, 32), (20, 53), (21, 68)]
+n=127 raw=55 final=57 k=108 support=[1, 30, 31, 46, 48, 76, 82, 98, 124] cut=51
+m=9 n=510 k=499 by kernel lemma, support=[2, 3, 4, 5, 6, 7] scalar=2
+m=11 n=2047 k=2034 by kernel lemma, support=[2, 3, 4, 5, 6, 7, 8] scalar=8
+m=13 n=8191 k=8163 by kernel lemma, support=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] scalar=4
+m=11 n=2046 k=2033 by kernel lemma, support=[2, 3, 4, 5, 6, 7, 8] scalar=8
+m=13 n=8190 k=8162 by kernel lemma, support=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] scalar=4

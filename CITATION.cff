@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "Sharp rank thresholds for trace quotients of Reed–Solomon stabilizer constructions"
+abstract: "Preprint. Manuscript, LaTeX source and an exact-arithmetic replay program for binary stabilizer checks obtained by evaluating polynomials over GF(2^m) (odd m >= 5) and quotienting each symbol by the radical of a rank-(m-1) alternating form: sharp rank thresholds for a common Frobenius exponent, the first rank loss, two-twist constructions, and pure [[n,n-12,6]]_4 quartic codes at n = 30, 31, 32."
+authors:
+  - family-names: Sanchez
+    given-names: Bryan
+    orcid: "https://orcid.org/0009-0000-6080-5407"
+    affiliation: "Independent Researcher"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/Brsanch/trace-quotient-stabilizers"
+keywords:
+  - stabilizer codes
+  - Reed-Solomon codes
+  - alternating forms
+  - subspace subcodes
+  - quantum codes

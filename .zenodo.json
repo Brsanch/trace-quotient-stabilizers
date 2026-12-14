@@ -1,0 +1,30 @@
+{
+  "title": "Sharp rank thresholds for trace quotients of Reed-Solomon stabilizer constructions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Preprint. Manuscript (PDF and LaTeX source) and an exact-arithmetic replay program with its complete expected output. For binary stabilizer checks obtained by evaluating all polynomials of degree less than r over GF(2^m), odd m >= 5, and quotienting each symbol by the radical of a rank-(m-1) alternating form, the paper proves sharp rank thresholds for a single common Frobenius exponent, characterizes the first rank loss, constructs two-twist examples and gives pure [[n,n-12,6]]_4 quartic codes at n = 30, 31, 32 that are not linear over a larger field. License: the manuscript is CC BY 4.0; the code is MIT (see LICENSE and LICENSE-PAPER in the archive).",
+  "creators": [
+    {
+      "name": "Sanchez, Bryan",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0000-6080-5407"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "publication_date": "2026-12-14",
+  "keywords": [
+    "stabilizer codes",
+    "Reed-Solomon codes",
+    "alternating forms",
+    "subspace subcodes",
+    "quantum codes"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/Brsanch/trace-quotient-stabilizers",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,1057 @@
+\documentclass[11pt,letterpaper]{article}
+% Keep the PDF reproducible when the same source is compiled in another directory.
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[margin=1.08in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,62,86}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sharp rank thresholds for trace quotients of Reed-Solomon stabilizer constructions},
+ pdfsubject={Preprint. Quantum stabilizer codes and Reed-Solomon evaluations},pdfauthor={Bryan Sanchez},
+ pdfkeywords={stabilizer codes, alternating forms, Reed-Solomon codes, subspace subcodes}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Trace quotients of Reed--Solomon evaluations}
+\fancyhead[R]{\small\color{ink}Preprint}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\code}[2]{[\![#1]\!]_{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Preprint}\quad$\cdot$\quad 14 December 2026\par}
+\vspace{12pt}
+{\LARGE\bfseries Sharp rank thresholds for trace quotients of\\[4pt]
+ Reed--Solomon stabilizer constructions\par}
+\vspace{10pt}
+{\large\bfseries Bryan Sanchez\par}
+\vspace{2pt}
+{\small Independent Researcher. E-mail: \texttt{bryansanchez.bas@gmail.com}.\par}
+\end{center}
+
+\begin{abstract}
+We study binary stabilizer checks obtained by evaluating all polynomials
+of degree less than $r$ over $\F_{2^m}$, for odd $m\ge5$, and quotienting
+each symbol by the radical of a rank-$(m-1)$ alternating form.
+Suppose the forms use a single common Frobenius exponent, with arbitrary
+nonzero coefficients and possibly different radical lines. At length
+$2^m-o$, with $o=1$ or $2$, we prove that commuting checks have full
+binary rank $mr$ for $2\le r\le 8-o$. The bound is sharp for each odd
+$m\ge7$. At $r=9-o$ we characterize rank loss for the square twist by
+an eight-point polynomial and construct examples using three-dimensional
+subspaces with vanishing inverse sum. For $m=5$ full rank persists at
+every admissible $r\ge2$. Allowing two twists yields rank $mr-1$ after
+deleting an affine flat under an explicit degree bound. Separate quartic
+constructions give pure $\code{n,n-12,6}{4}$ codes at $n=30,31,32$.
+At $30$ and $31$ at least $36-n$ sites must mix both twists in a
+rank-$24$ quartic realization. A Pfaffian parity identity forces the
+radical to move at length $31$.
+A local endomorphism calculation excludes linearity over larger fields
+for these three images even after invertible binary changes at each site.
+\end{abstract}
+\noindent\textit{Keywords.} Stabilizer codes, Reed--Solomon codes, alternating
+forms, subspace subcodes.
+
+\section{Introduction}
+
+Interpolation and commutation place different demands on a family of
+quantum checks. Evaluating all polynomials of degree less than $r$ at
+distinct points makes every projection onto $r$ sites surjective. Passing
+to a quotient at each site preserves this property. Consequently any
+commuting image detects all nonzero errors on at most $r$ sites.
+Its dimension, however, depends on whether a single polynomial can
+take values in the prescribed local kernels simultaneously.
+
+We consider an odd binary extension degree $m=2s+1$. Removing one
+binary dimension from each symbol leaves $2s$ dimensions for a Pauli
+label over $\F_{2^s}$. If the local commutator is
+\[
+ (v,w)\longmapsto \Tr\bigl(a_x(vw^{2^i}+v^{2^i}w)\bigr),
+\]
+with $1\le i<m$ fixed and the image commuting, a global dependence is equivalent to a nonzero binary word in a
+Galois self-orthogonal generalized Reed--Solomon code.
+Section~\ref{sec:model} gives the dual description. We bound
+the support of this binary word in Theorem~\ref{thm:main}. The deleted points and the
+zeros of the polynomial on the remaining sites must together number
+at least eight. This restriction holds even when the exponents in the
+orthogonality equations have gaps. The first examples in odd degrees $m\ge7$ have polynomial degrees
+six and seven for two and one deletions, respectively. Corollary~\ref{cor:boundary} converts them
+into codes of exact distance eight and nine.
+
+The second question is how much changes when two Frobenius terms are
+allowed. Theorem~\ref{thm:two} constructs local coefficients of low
+binary degree giving exactly one dependence. Theorem~\ref{thm:quartics}
+treats the smaller field $\F_{32}$ directly. Here a single binary
+dependence reduces the rank from $25$ to $24$, which avoids rounding
+the number of checks up to $26$ for a ququart stabilizer. At length
+$31$ a shift by one in the exponents is essential to our formula.
+Theorem~\ref{thm:end} and the rest of Section~\ref{sec:rigidity} specify which changes of coordinates the
+obstructions survive.
+
+\subsection{Relation to previous constructions}
+
+Hattori, McEliece and Solomon \cite{hms} studied Reed--Solomon words
+whose symbols lie in a fixed subspace. Berger, Gueye and Klamti
+\cite{bgk} treated the coordinate-dependent version. Vedenev and
+Kosolapov \cite[Proposition~3 and Corollary~1]{vk} give the duality
+between generalized projected codes and subspace subcodes.
+Our support criterion is the specialization of that duality to trace
+hyperplanes and a one-dimensional Reed--Solomon dual on a small set.
+
+Bierbrauer and Edel \cite[Proposition~1 and Theorems~6--8]{be} use
+projections, intervals of powers, interpolation and symplectic
+orthogonality in quantum twisted codes. In particular, an interval
+starting at a nonzero exponent is already part of this framework.
+Their construction over a prescribed base field is linear over that
+field. Dastbasteh and Lison\v{e}k \cite{dl} develop additive twisted
+codes and applications to binary quantum codes. The distinction between
+base-field linearity and pairing up binary sites matters here. Our
+endomorphism obstruction applies to the former. We give a separate
+distance restriction for the latter.
+
+The decomposition by Frobenius powers goes back to the theory of
+alternating forms over finite fields \cite{dg,gq}. Rains's puncture
+codes \cite{rains} encode orthogonality by equations on local weights.
+The Galois self-orthogonality criterion of Li et al.\ \cite{li}
+already supplies the classical weighted square-twist construction.
+McGuire \cite[Remark~4.2(b) and Lemma~5.1]{mc} describes the separation
+of alternating components for Reed--Solomon inputs over a quadratic
+extension of the quantum alphabet, and a general criterion using
+alternating matrices for the individual blocks. Here the input degree
+over the binary field is odd and we impose a one-dimensional radical at
+each site. We ask when the separated moment equations permit a dependence
+among the original polynomial rows. Neither projection alone nor the
+local rank condition decides this question.
+
+\section{The evaluation map and its dual}\label{sec:model}
+
+Throughout, $K=\F_{2^m}$, $m=2s+1\ge5$, $M=2^m$ and $q=2^s$.
+Let $\Tr$ denote the absolute trace on $K$. Its pairing is nondegenerate
+since $\Tr(1)=1$. Fix $D\subseteq K$ of size $n$ and $2\le r\le n$.
+Write $V_r=K[X]_{<r}$, the space of polynomials of degree less than $r$.
+We call $(f(x))_{x\in D}$, $f\in V_r$, the parent.
+At $x$ choose a binary alternating form $B_x$ on $K$ of rank $m-1$.
+Its radical has a unique nonzero member $z_x$. Set
+\[
+ W_x=K/\F_2 z_x,\qquad
+ \pi(f)=(f(x)+\F_2 z_x)_{x\in D},\qquad C=\pi(V_r).
+\]
+The direct sum of the induced symplectic forms makes $W=\bigoplus_x W_x$
+symplectic. Orthogonality in $W$ refers to this pairing. Our condition is
+\begin{equation}\label{eq:commute}
+ \sum_{x\in D} B_x(f(x),g(x))=0\quad(f,g\in V_r).
+\end{equation}
+We refer to this as commutation. The rank in question is the binary
+dimension of $C$, before any further checks are added.
+
+Each $W_x$ is isometric to $\F_q^2$ with pairing
+$\operatorname{Tr}_{q/2}(uv'+u'v)$, by choosing symplectic bases.
+An isotropic $C$ of rank $b$ defines a stabilizer of Hilbert dimension
+$2^{sn-b}$ \cite{ketkar}. Indeed the $sn$ binary Pauli pairs have this
+commutator pairing. Lift a basis of $C$ to commuting Hermitian involutions.
+The projector onto their common $+1$ eigenspace is their group average,
+whose trace comes entirely from the identity. A Pauli label commutes
+with all checks exactly on $C^\perp$, and a commuting label outside $C$
+has trace zero on the code by the same average. Thus, for $b<sn$, the
+distance is the least number of nonzero sites of a word in $C^\perp\setminus C$.
+We write $\code{n,n-b/s,d}{q}$ when $s\mid b$. A lower bound is pure if
+it holds on $C^\perp\setminus\{0\}$.
+
+\begin{lemma}\label{lem:support}
+Every projection of $C$ onto $r$ sites is onto. For $L\subseteq K$ put
+$P_L(X)=\prod_{x\in L}(X-x)$. If $|L|=r+1$ and $L\subseteq D$, the nonzero
+words of $C^\perp$ supported in $L$ correspond bijectively to the
+$\gamma\in K^*$ satisfying
+\begin{equation}\label{eq:support}
+ \Tr\bigl(\gamma z_x/P_L'(x)\bigr)=0\qquad(x\in L).
+\end{equation}
+Each has support exactly $L$.
+\end{lemma}
+\begin{proof}
+Interpolation gives surjectivity before quotienting, hence also afterwards.
+In particular no nonzero dual word has weight at most $r$. For a general
+dual word, lift each local pairing to a functional $v\mapsto\Tr(t_xv)$
+on $K$. This identifies the dual with
+\begin{equation}\label{eq:dual}
+ \left\{t\in K^D:\ \sum_{x\in D}t_x f(x)=0\ (f\in V_r),\
+                       \Tr(t_xz_x)=0\ (x\in D)\right\}.
+\end{equation}
+Indeed one may scale $f$ by all elements of $K$ before applying the
+trace. Conversely the local functionals descend and have unique
+representatives in $W_x$. On $L$ the first condition has a one-dimensional
+solution space over $K$. Taking the coefficient of $X^r$ in the Lagrange
+formula gives the generator $(1/P_L'(x))_{x\in L}$. This proves the claim.
+\end{proof}
+
+On all of $D$, the vectors orthogonal over $K$ to the monomials of
+degrees $0,\ldots,h$, $0\le h\le n-2$, are
+\begin{equation}\label{eq:grs}
+ (p(x)/P_D'(x))_{x\in D},\qquad \deg p\le n-2-h.
+\end{equation}
+The same coefficient argument gives inclusion and dimensions agree.
+Thus \eqref{eq:dual} is a generalized subspace subcode. Multiplying $t_x$
+by $z_x$ makes the subspace constant, at the cost of changing the
+generalized Reed--Solomon multipliers.
+
+\begin{lemma}\label{lem:kernel}
+Suppose $z_x=z(x)$ on $D$ for some $z\in V_r$ and $n>2(r-1)$.
+Then $\ker\pi=\F_2 z$ and every nonzero word of $C$ has weight at least
+$n-2(r-1)$.
+\end{lemma}
+\begin{proof}
+The zero coordinates of $\pi(f)$ are precisely the roots in $D$ of
+$f(f+z)$. This polynomial is identically zero only for $f=0,z$.
+\end{proof}
+
+\subsection{Alternating forms and separated moments}
+
+Set
+\[
+ B_i(a;v,w)=\Tr\bigl(a(vw^{2^i}+v^{2^i}w)\bigr).
+\]
+Writing $B_i(a)$ for this form, one has
+$B_i(a)=B_{m-i}(a^{2^{m-i}})$ for $1\le i<m$ by trace invariance.
+A \emph{single twist} means $B_x=B_i(a_x)$ with one fixed $i$ in this
+range. The following calculation also covers sums of twists.
+
+\begin{lemma}\label{lem:moments}
+Every binary alternating form on $K$ has a unique expression
+$\sum_{i=1}^s B_i(a_i)$. For forms with coefficients $a_{i,x}$,
+commutation is equivalent to
+\begin{equation}\label{eq:moments}
+ \sum_{x\in D}a_{i,x}x^{j+2^i k}=0
+ \quad(0\le j,k<r,\ 1\le i\le s).
+\end{equation}
+For a single twist with exponent index $i>s$ the same test applies
+with its own index and coefficients.
+\end{lemma}
+\begin{proof}
+In the trace pairing with $v$ the coefficient supplied by $B_i$ is
+$a_i w^{2^i}+(a_i w)^{2^{m-i}}$. These Frobenius powers for $1\le i\le s$
+are distinct and independent over $K$ by the polynomial root bound.
+This gives uniqueness and the parameter count $ms=\binom m2$ gives
+existence. Next take $f=\lambda X^j$, $g=\mu X^k$ and vary $\lambda$.
+The coefficient paired with $\lambda$ vanishes for every $\mu$.
+Comparing the distinct powers of $\mu$ gives \eqref{eq:moments} and their
+transposes with $j,k$ exchanged and coefficients conjugated. This also
+proves sufficiency and works unchanged for either orientation of one twist.
+\end{proof}
+
+For a single twist put $\ell=2^i$. Scaling both arguments by $z_x$
+makes $1$ radical, so $a_x z_x^{1+\ell}$ is fixed by the $\ell$-power map.
+With such a nonzero coefficient the radical equation for $w$ becomes
+$w^{2^i}=w^{2^{m-i}}$. Its binary dimension is $\gcd(2i,m)=\gcd(i,m)$.
+Consequently
+\begin{equation}\label{eq:normal}
+ \gcd(i,m)=1,\qquad a_x z_x^{1+\ell}=1.
+\end{equation}
+In particular the multipliers $z_x^{-1}$ make \eqref{eq:moments} precisely
+Galois self-orthogonality of a generalized Reed--Solomon code. A rank
+loss asks in addition for a nonzero word of this scaled parent with
+every entry in $\F_2$.
+
+\section{A lower bound on the zero set}\label{sec:obstruction}
+
+Let $O=K\setminus D$, $o=|O|\in\{1,2\}$. A change of variable of degree
+one preserves $V_r$, so take $O=\{0\}$ or $\{0,1\}$. We will prove the
+following form of the obstruction.
+
+\begin{theorem}\label{thm:main}
+Suppose a single twist of local rank $m-1$ satisfies \eqref{eq:commute}.
+For each nonzero $f\in\ker\pi$, its zero set $S$ in $D$ satisfies
+\[
+ |O\cup S|\ \text{is even},\qquad |O\cup S|\ge8.
+\]
+In particular $\dim_{\F_2} C=mr$ when $r\le 8-o$.
+For $m=5$ this full rank conclusion holds for every $r\ge2$ for which
+the hypotheses can hold. For each odd $m\ge7$ and either $o$, the square
+twist admits rank $mr-1$ at $r=9-o$.
+\end{theorem}
+
+Section~\ref{sec:boundary} proves the last assertion. We first
+exclude small zero sets, allowing the generator of the radical to vary
+independently at every point.
+
+\subsection{Reciprocals at roots of a kernel polynomial}
+
+Fix a nonzero $f\in\ker\pi$. Write $A=D\setminus S$ and $d=|O\cup S|$.
+For $x\in A$ we have $f(x)=z_x$. Lemma~\ref{lem:moments} implies
+\begin{equation}\label{eq:closure}
+ \sum_{x\in D}a_x g(x)h(x)^\ell=0
+ \qquad(g,h\in\overline K[X]_{<r}).
+\end{equation}
+Indeed expansion gives a sum of the same zero moments multiplied by
+$g_j h_k^\ell$. Only the monomial identities have been extended to the
+algebraic closure. In particular we do not extend the absolute trace,
+or identify inverse Frobenius powers there using the period $m$.
+
+Taking $g=h=f$ and using \eqref{eq:normal} shows that $|A|=M-d$ is
+even. At any root $\alpha\in\overline K$ of $f$, take $g=f/(X-\alpha)$
+and $h=f$. The terms on $S$ vanish before cancellation, giving
+\begin{equation}\label{eq:recip}
+ \sum_{x\in A}(x-\alpha)^{-1}=0.
+\end{equation}
+
+\begin{lemma}\label{lem:empty}
+The set $S$ is nonempty.
+\end{lemma}
+\begin{proof}
+Otherwise parity forces $O=\{0,1\}$. A constant $f$ makes $a_x$ constant,
+contrary to \eqref{eq:closure} with $g=X,h=1$ since $\sum_D x=1$.
+Choose a root $\alpha$ of $f$. If it belongs to $O$, the reciprocal sum
+over $D$ is $1$ by inversion of $K^*$ and deletion of the remaining term.
+Hence $\alpha\notin K$.
+
+For such $\alpha$, put $L=\alpha^M+\alpha\ne0$. The logarithmic derivative
+of $X^M+X$ at $\alpha+Z$ gives in $\overline K[[Z]]$
+\[
+ \sum_{x\in K}\frac{1}{\alpha+x+Z}
+ =\frac{1}{L+Z+Z^M}\equiv\frac{1}{L+Z}\pmod{Z^M}.
+\]
+The coefficient of $Z^{j-1}$ gives
+$\sum_K(\alpha+x)^{-j}=L^{-j}$ for $1\le j\le M$.
+Equation~\eqref{eq:recip} therefore implies $L=\alpha(\alpha+1)$.
+Taking $g=h=f/(X-\alpha)$ is now legitimate with no omitted zero of
+$f$ in $D$. Equation~\eqref{eq:closure} and the identity for
+$j=1+\ell\le M$ give
+\[
+ 1=(\alpha+1)^{1+\ell}+\alpha^{1+\ell}=1+\alpha+\alpha^\ell.
+\]
+Thus $\alpha^{2^i}=\alpha$. First transposing the twist on $K$, then
+repeating the argument over $\overline K$, gives
+$\alpha^{2^{m-i}}=\alpha$. As $\gcd(i,m-i)=1$, these two fixed fields
+intersect in $\F_2$, a contradiction.
+\end{proof}
+
+\subsection{A second Hasse derivative}
+
+Put $T=P_{O\cup S}$ and $R=P_A$. Write $T^{[j]}(u)$ for the coefficient
+of $Z^j$ in $T(u+Z)$. At $u\in S$, \eqref{eq:recip} says $R'(u)=0$.
+Comparing quadratic coefficients in $TR=X^M+X$ gives
+\begin{equation}\label{eq:hasse}
+ T^{[2]}(u)=0\quad(u\in S),
+\end{equation}
+since $R(u)\ne0$ and $T(u)=0$. A polynomial $X^4+aX+b$ has at most two
+roots in $K$. Differences of roots solve $Y^4+aY=0$, and cubing permutes
+$K^*$ as $m$ is odd.
+
+By Lemma~\ref{lem:empty}, $d$ is positive and $S$ is nonempty.
+For $d=2$ we have $T^{[2]}=1$. For $d=4$, $T^{[2]}$ has degree at most
+one and at least two roots, so $T=X^4+aX$ since $0$ is a root. This
+cannot split with four distinct roots. For $d=6$, $T^{[2]}$ is of the
+form $X^4+aX+b$ and has at least four roots, again impossible.
+This proves $d\ge8$ and hence $r\ge 9-o$ if a row is lost.
+
+\subsection{The exceptional field of order 32}\label{sec:small}
+
+Up to transposition $\ell=2$ or $4$. If $r\ge11$, the exponents
+$j+\ell k$ cover at least $0,\ldots,30$ since the intervals for consecutive
+$k$ overlap. A Vandermonde matrix on $D$ then forces every coefficient
+to vanish. Thus $r\le10$, and $d\le o+r-1\le11$ leaves just $8$ and $10$.
+
+For $d=8$, the degree of $T^{[2]}$ is at most five while $|S|\ge6$.
+The possible exponents in $T$ therefore give
+\begin{equation}\label{eq:oct}
+ T=X^8+aX^5+bX^4+cX,\qquad c\ne0.
+\end{equation}
+It must divide $X^{32}+X$. Reduce powers modulo $T$ using
+\[
+ X^{32}=a^4X^{20}+b^4X^{16}+c^4X^4,\quad
+ X^{16}=a^2X^{10}+b^2X^8+c^2X^2,\quad X^{20}=X^4 X^{16}.
+\]
+In $X^{10}$ the coefficients at $X^3,X^7$ are $(c,a)$.
+In $X^{12}$ they are $(0,0)$, and in
+$X^{14}=aX^{11}+bX^{10}+cX^7$ they are $(bc,c)$.
+Consequently the coefficients at $X^3,X^7$ of $X^{32}$ give respectively
+\[
+ a^2bc(a^4+b^3)=0,\qquad a^3(a^3c+b^4)=0.
+\]
+If $a\ne0$ then $b\ne0$, $b^3=a^4$ and $c=ab$, so
+$T=(X^4+b)(X^4+aX)$ has a repeated root. If $a=0$ the coefficient of
+$X^2$ gives $b^4c^2=0$. Then $T=X^8+cX$ has at most one nonzero root
+since $\gcd(7,31)=1$.
+
+For $d=10$, the monic polynomial $T^{[2]}$ has degree eight. Thus
+$o=2$, $|S|=8$ and $T^{[2]}=P_S$. Its possible terms are
+$X^8+uX^5+vX^4+wX+y$. Substituting $T=(X^2+X)P_S$ in $T^{[2]}=P_S$
+and comparing the coefficients of $X^4$ and $1$ gives $u=w=0$.
+Now $P_S$ is a square, which contradicts its simple roots. This proves
+the full rank assertion for $m=5$.
+
+\section{Attainment at the first possible dimension}\label{sec:boundary}
+
+At $r=9-o$, equality in the zero count forces $d=8$ and $f$ is a
+scalar multiple of $P_S$. In particular its zeros on $D$ are simple. For the square twist, if
+$k$ is the leading coefficient, replace the kernel polynomial by $f/k$
+and the local coefficients by $k^3a_x$. This is a simultaneous change
+of input coordinates, since $B_1(k^3a;v,w)=B_1(a;kv,kw)$. It does not
+assume that a binary kernel is closed under $K$-scaling.
+For the square twist the remaining conditions can be solved exactly.
+
+\begin{proposition}\label{prop:criterion}
+Take $O\subset U\subset K$, $0\in O$, $|U|=8$, $o=1$ or $2$.
+Set $S=U\setminus O$, $H=P_O$, $f=P_S$ and $r=9-o$.
+There is a commuting square twist of local rank $m-1$ with
+$f\in\ker\pi$ if and only if
+\begin{equation}\label{eq:criterion}
+ P_U=X^8+aX^5+bX^4+cX,\qquad au+b\ne0\quad(u\in S).
+\end{equation}
+Its coefficients are unique for this normalization. They are
+\begin{equation}\label{eq:weights}
+ a_x=f(x)^{-3}\ (x\notin U),\qquad
+ a_u=\frac{(au+b)H(u)^3}{(au^4+c)^4}\ (u\in S).
+\end{equation}
+The image has rank $mr-1$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:hasse} forces the displayed shape of $T=P_U$,
+as in \eqref{eq:oct} of Section~\ref{sec:small}. On $K\setminus U$, \eqref{eq:normal} forces
+the stated coefficient. Put $A_u=au^4+c=T'(u)\ne0$ and $B_u=au+b$.
+Writing $R=(X^M+X)/T$ gives
+\[
+ R(u+Z)=\frac{1+Z^{M-1}}{A_u+B_u Z^3+aZ^4+Z^7}.
+\]
+Taking the logarithmic derivative and comparing terms through degree
+two gives
+\[
+ \sum_{x\notin U}(x-u)^{-j}
+ =\begin{cases}0&j=1,2,\\ B_u/A_u&j=3.\end{cases}
+\]
+The polynomials $f$ and $f_u=f/(X-u)$ for $u\in S$ form a basis of $V_r$,
+by evaluation on $S$ and comparison of leading terms.
+Test \eqref{eq:closure} on this basis with $\ell=2$.
+The pair $(f,f)$ contributes $M-8=0$ in $K$, and pairs involving
+just one $f$ give the first two reciprocal sums.
+For $u\ne v$, the product for $(f_u,f_v)$ vanishes on $S$.
+Off $U$ it gives $1/((x-u)(x-v)^2)$ after weighting, a linear combination
+of the same first and second reciprocal powers by partial fractions.
+For $(f_u,f_u)$ the condition is precisely
+\[
+ B_u/A_u+a_u f'(u)^3=0,\qquad f'(u)=A_u/H(u).
+\]
+This proves necessity and sufficiency, since nonzero square-twist
+coefficients give rank $m-1$ by bijectivity of cubing and
+\eqref{eq:normal}. The radical on $S$ may be arbitrary from the
+standpoint of $f(u)=0$, but commutation has determined it.
+
+For $g\in V_r\setminus\{0,f\}$ the polynomial $g(g+f)$ is nonzero.
+Already off $U$ the weight of $\pi(g)$ is at least $M-8-2(r-1)>0$.
+This gives the rank and a lower bound on stabilizer weight.
+\end{proof}
+
+\subsection{Eight points from an inverse sum}
+
+We now take $a=0$ in \eqref{eq:criterion}. A binary three-dimensional subspace $U$ has a
+linearized subspace polynomial. Indeed, adjoining one generator $t$
+to a subspace with polynomial $L$ replaces $L$ by $L^2+L(t)L$, starting
+with $L=X$. The coefficient of $X^2$ divided by the coefficient of $X$
+is $\sum_{u\in U\setminus\{0\}}u^{-1}$ by logarithmic differentiation
+of $P_U/X$ at zero. This is the inverse-sum problem studied by
+Carlet \cite{carlet} and Carlet and Hou \cite{ch}. We also require the
+$X^4$ coefficient to be nonzero. In particular a scalar multiple of
+$\F_8$, when present, would fail this second test.
+
+\begin{lemma}\label{lem:plane}
+For every odd $m\ge7$ there is a binary three-space $U\subset K$ with
+$P_U=X^8+bX^4+cX$ and $bc\ne0$.
+\end{lemma}
+\begin{proof}
+For $m=7$ take $X^8+X^4+X$. It is separable, and
+$Y^3+Y^2+1$ divides $Y^7+1$ over $\F_2$. Substituting the squaring
+operator shows that all eight roots lie in $K$.
+
+For $m\ge9$ we give the point count, including the extra exclusion.
+Write $Q=t^2+t$, $P=Q+1$ and $L(Z)=Z^4+PZ^2+QZ$. If $t\ne0,1$,
+this is the subspace polynomial of $\langle1,t\rangle_{\F_2}$.
+On adjoining $z$, the $X^2$ coefficient becomes zero exactly on the
+affine sextic
+\begin{equation}\label{eq:sextic}
+ F(t,z)=P(z^4+Pz^2+Qz)+Q^2=0.
+\end{equation}
+This is the dimension-three case of the irreducibility argument of
+Carlet and Hou \cite{ch}. Indeed in $\overline{\F}_2[t]$ the reciprocal
+polynomial $Q^2 Z^4+PQ Z^3+P^2 Z^2+P$ is Eisenstein at either simple
+linear factor of $P$. The coefficients are relatively prime, so
+$F$ is absolutely irreducible.
+
+By the affine plane Weil bound \cite[Lemma~2.4]{cg}, the number of
+$K$-points on \eqref{eq:sextic} is at least $M-20\sqrt M-7>32$ for $M\ge512$.
+At most eight have $t=0,1$. Elsewhere $Q\ne0$, so $P$ and $L(z)$
+are nonzero and $1,t,z$ are independent. The resulting polynomial
+$L^2+L(z)L$ has nonzero derivative. If its $X^4$ coefficient vanished
+it would be $X^8+X$ since $1$ is a root. This accounts for at most
+$(8-2)(8-4)=24$ ordered choices of $t,z$. Hence some point gives both
+required nonzero coefficients.
+\end{proof}
+
+Choose $t\in U\setminus\{0\}$ and take $O=\{0\}$ or $\{0,t\}$.
+Here $t$ need not be $1$. In particular $X^8+X^4+X$ does not vanish
+at $1$. For the normalized omitted pair one can use $t^{-1}U$ with
+polynomial $t^{-8}P_U(tX)$ instead. Any prescribed omitted set of the
+same size follows by an affine change.
+Proposition~\ref{prop:criterion} and Lemma~\ref{lem:plane} finish the
+proof of Theorem~\ref{thm:main}.
+
+\subsection{Logical supports and integral dimensions}\label{sec:extension}
+
+\begin{corollary}\label{cor:boundary}
+For odd $m\ge7$, $n=M-o$, $r=9-o$, the subspace construction gives pure
+\[
+ \code{n,n-\lceil(mr-1)/s\rceil,r+1}{q}
+\]
+after adding at most $s-1$ binary checks. In particular it gives
+$\code{126,110,8}{8}$ and $\code{127,108,9}{8}$.
+\end{corollary}
+\begin{proof}
+Keep the notation of the last two results. By \eqref{eq:weights}, off $U$ we have $z_x=f(x)$,
+and on $S$ we have $z_x=\eta/H(x)$ where $\eta^3=c^4/b$.
+For two omissions choose four distinct pairs $\{x,x+t\}$ off $U$.
+Both $S$ and their union $L$ are translation invariant by $t$.
+Thus $f/P_L'$ takes at most four values on $L$.
+For one omission use $L=S\cup\{v,v+t\}$ with $v\notin U$. Now
+\[
+ \frac{z_x}{P_L'(x)}=
+ \begin{cases}
+ \eta/(c(x+v)(x+v+t))& x\in S,\\
+ 1/t& x=v,v+t .
+ \end{cases}
+\]
+The first expression has at most four values, by pairing in $U$.
+In each case fewer than $m$ binary equations in \eqref{eq:support}
+give a nonzero solution. The resulting word $w$ is logical since
+$M-8-2(r-1)>r+1$.
+
+Put $b_0=mr-1$ and $p=s\lceil b_0/s\rceil-b_0$. The quotient
+$C^\perp/C$ is nonsingular of dimension $2(sn-b_0)$. Complete the
+class of $w$ to a symplectic pair. Its orthogonal complement has
+$sn-b_0-1\ge p$ hyperbolic pairs, since $n\ge126$, $r\le8$ and
+$m=2s+1$. Lift one member from each of $p$ distinct such pairs as
+extra checks. Their span is isotropic modulo $C$, orthogonal to $w$
+and disjoint from its line there. Thus $w$ stays logical and the dual
+can only shrink. At $m=7$ the two ranks before enlargement are $48$
+and $55$, and the final ranks are $48$ and $57$.
+\end{proof}
+
+For an explicit alternative at length $127$, take two disjoint ten-site
+sets outside the chosen nine-site support. On either set there are $60$
+binary label coordinates and at most $55$ commutation constraints.
+Choose a nonzero solution on each, extended by zero elsewhere.
+They commute with one another and with $w$ by disjointness. They are
+independent modulo $C$, and $w$ remains outside their sum with $C$,
+since any nontrivial combination of the three words is nonzero of
+weight at most $29$, whereas $C$ has minimum weight at least $106$.
+
+For reference take $K=\F_2[u]/(u^7+u+1)$ and identify $\sum x_i u^i$
+with $\sum x_i 2^i$. For $X^8+X^4+X$ we have
+$U=\{0,30,46,48,76,82,98,124\}$. With $t=30$, the following choices
+satisfy \eqref{eq:support}.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$n$ & $\gamma$ & $L$\\
+\midrule
+126 & 16 & $\{1,2,3,4,26,28,29,31\}$\\
+127 & 29 & $\{1,30,31,46,48,76,82,98,124\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Two twists and an affine deletion}\label{sec:two}
+
+A constant radical is especially restrictive for a single twist.
+After a common scaling make the radical $\F_2$. By \eqref{eq:normal},
+$a_x=1$ everywhere on $D$. For one omission the constant moment fails.
+For two omissions the linear moment is the sum of the two distinct missing
+points and also fails. We next construct forms with this very radical
+using
+\[
+ B(a,b)=B_1(a)+B_2(b).
+\]
+
+\begin{theorem}\label{thm:two}
+Let $E$ be an affine binary $e$-flat in $K$, $0\le e<m$,
+$h=\lceil(m-e)/2\rceil$, $D=K\setminus E$, and $n=M-2^e$. If
+\begin{equation}\label{eq:degree}
+ 5(r-1)<2^{m-h}-1,
+\end{equation}
+there are commuting forms $B(a_x,b_x)$ of radical $\F_2$ on $D$,
+extended by zero on $E$. The image has rank $mr-1$. For $s\mid r-1$
+this gives a pure $\code{n,n-(mr-1)/s,\ge r+1}{q}$.
+\end{theorem}
+
+\begin{proof}
+Let $\Delta v=v^2+v$. This map has kernel $\F_2$ and image the
+trace-zero hyperplane $H_0$. For $b\ne0$ the form $B_1(b)$ has
+radical generated by $b^{-1/3}$, as follows by scaling to $B_1(1)$.
+It is nonsingular on $H_0$ precisely when $\Tr(b^{-1/3})=1$.
+Indeed a complement to the radical maps isomorphically to the nonsingular
+quotient, whereas a hyperplane containing the radical remains singular.
+Direct expansion gives
+\begin{equation}\label{eq:pull}
+ B_1(b;\Delta v,\Delta w)=B(b+b^{M/2},b)(v,w).
+\end{equation}
+The terms $v^2w^4+v^4w^2$ are the square of $vw^2+v^2w$, so their
+coefficient transfers across the trace as $b^{M/2}$.
+
+We need $b_1,b_2,b_1+b_2$ all in
+$A=\{b\in K:\Tr(b^j)=1\}$, $j=(M-2)/3$.
+Since $3j\equiv-1\pmod{M-1}$, this is exactly the preceding trace
+test and $|A|=M/2$. If no triple exists, $A+t=K\setminus A$ for
+every $t\in A$. Fix $t_0\in A$. Then $A+t_0$ lies in the translation
+stabilizer of $A$. This proper subgroup must equal $A+t_0$ by size.
+The indicator of $A$ would be a nonzero linear functional.
+
+But $j=2+2^3+\cdots+2^{2s-1}$ has binary weight $s$. Its $m$ cyclic
+rotations are distinct, since the number of repetitions of any shorter
+block would divide both $s$ and $m$. Thus the degree-$<M$ representative
+of $\Tr(X^j)$ has $m$ distinct monomials of weight $s\ge2$. A binary
+linear functional $\Tr(cX)$ has only exponents of weight one, contradicting
+uniqueness of polynomial representatives.
+
+Split independent affine equations defining $E$ into two groups of
+sizes $h$ and $m-e-h$. In group $i$ let
+$F_i=1+\prod_L(1+L)$, writing $L=0$ for each equation and using the
+empty product $1$. This indicates at least one failed equation. Set
+\[
+ b_x=b_1 F_1(x)+b_2 F_2(x),\qquad a_x=b_x+b_x^{M/2}.
+\]
+These vanish on $E$, and \eqref{eq:pull} gives the desired radical
+off $E$. Each binary component of either coefficient has algebraic
+degree at most $h$. For $0\le u\le 5(r-1)$, the binary weight of $u$
+is less than $m-h$ by \eqref{eq:degree}, since the smallest integer
+of weight $m-h$ is $2^{m-h}-1$. Factoring $x^u$ into Frobenius powers
+bounds its component degrees by this weight. Each component of
+$a_x x^u$ or $b_x x^u$ thus has degree below $m$ and sums to zero over
+$K$, since each multilinear monomial misses a variable.
+This proves \eqref{eq:moments} for both twists.
+
+Finally $5(r-1)<M/2\le n$, so Lemmas~\ref{lem:support}
+and~\ref{lem:kernel} apply. The rank is divisible by $s$ exactly when
+$s\mid r-1$, since $m=2s+1$.
+\end{proof}
+
+The rank saving has a precise baseline. For $3(r-1)\le n-2$ the
+square twist $a_x=1/P_D'(x)$ commutes by \eqref{eq:grs}, with rank at
+most $mr$. When $\lceil mr/s\rceil\le n$, extension to
+$s\lceil mr/s\rceil$ checks is possible by adjoining independent
+commuting labels and preserves the pure lower bound. Under $s\mid r-1$,
+Theorem~\ref{thm:two} uses one fewer logical symbol of redundancy
+than that guarantee. In the full rank ranges of Theorem~\ref{thm:main}
+this saving is impossible with a single twist on the same parent.
+
+Equation~\eqref{eq:pull} is also a limitation on the interpretation.
+One square twist suffices on the transformed inputs $f(x)^2+f(x)$.
+These inputs range over a binary space of dimension $mr-1$, lie in
+$H_0$ sitewise and have polynomial representatives of degree at most
+$2(r-1)$. The singular map $\Delta$ cannot be an invertible relabelling
+of $K$ preserving the original $K$-linear parent. It does induce an
+isomorphism from $K/\F_2$ onto $H_0$.
+
+\subsection{Exact distance in subfamilies}
+
+Suppose $r+1=v2^a$, $v<m$, and $D$ contains $v$ intact cosets of the
+same binary $a$-space. Use their union $L$ in \eqref{eq:support}.
+If $P$ is the subspace polynomial, $P_L$ is a product of translates
+$P(X)+P(t)$, so $P_L'$ is constant on each coset. With $z_x=1$,
+at most $v$ constraints give a nonzero $\gamma$. The root bound in
+Lemma~\ref{lem:kernel} exceeds $r+1$ under \eqref{eq:degree}.
+Thus the distance is exactly $r+1$.
+
+For one or two omissions and odd $m\ge13$, take $r=m$ and
+$(m+1)/2$ pairs. Here $10s<2^s-1$ at $s=6$ and thereafter by induction.
+The resulting codes have parameters
+$\code{n,n-2(m+1),m+1}{q}$. At $m=9$, two omissions and $r=5$ give
+$\code{510,499,6}{16}$ using three pairs. At $m=11$, $r=6$, any seven
+retained sites work, giving $\code{2046,2033,7}{32}$ and
+$\code{2047,2034,7}{32}$. The last three examples are within the
+single-twist obstruction.
+
+For odd $s\ge9$ the distance can also be made proportional to $q$.
+Set $a=s-\lceil\log_2(16s)\rceil\ge1$ and choose the unique $s\le v<2s$
+with $v2^a\equiv2\pmod s$. Since $q/(32s)<2^a\le q/(16s)$, taking
+$r+1=v2^a$ gives $q/32<r+1<q/8$ and $s\mid r-1$. Condition
+\eqref{eq:degree} follows even for one omission. With one or two
+omissions at least $M/2^a-2>v$ intact cosets remain.
+
+\section{Quartics over the field of order 32}\label{sec:quartics}
+
+For $m=r=5$, write $B(a,b)$ as in Section~\ref{sec:two}. This now
+exhausts the alternating forms. The degree condition of
+Theorem~\ref{thm:two} fails at both lengths of interest, so separate
+coefficients are needed.
+
+\begin{theorem}\label{thm:quartics}
+Quartic evaluation over $\F_{32}$ gives pure $\code{n,n-12,6}{4}$
+for $n=30,31,32$. At $30$ and $31$ every commuting realization of rank $24$ in this model has
+at least $36-n$ sites at which both twist coefficients are nonzero.
+With a common radical, the number of sites of rank four in any commuting
+tuple of forms is even. In particular the length-$31$ construction must
+move the radical in the ordinary evaluation coordinates.
+\end{theorem}
+
+To prove the mixing assertion, neither coefficient tuple can vanish
+identically by Theorem~\ref{thm:main}. In \eqref{eq:moments} their
+respective exponent sets are $0,\ldots,12$ and $0,\ldots,20$.
+A nonzero solution supported on $k$ sites cannot annihilate all powers
+through $k-1$, by the Vandermonde determinant on its support. Hence
+the two supports have sizes at least $14$ and $22$. Their intersection
+has size at least $36-n$. Thus even choosing the single exponent
+separately at each site would not suffice.
+
+\subsection{A rank indicator}
+
+In the conjugate coordinates $(v,v^2,v^4,v^8,v^{16})$ the matrix has
+undirected edges from $i$ to $i+1$ of weight $a^{2^i}$ and from $i$ to
+$i+2$ of weight $b^{2^i}$, indices taken modulo five.
+These coordinates are independent after extension of scalars to $K$.
+A dependence on a binary basis would give a linearized polynomial of
+degree at most $16$ vanishing on all of $K$. The all-ones vector, which
+represents $1$, belongs to the radical exactly when
+\[
+ a+a^{16}+b+b^8=0,\qquad\text{or equivalently}\qquad
+ c=a+b+b^{16}\in\F_2 .
+\]
+Indeed the first expression is $c+c^{16}$. When this holds, the
+coordinate hyperplane omitting vertex zero complements the specified
+line. The three matchings on vertices $1,2,3,4$ give its Pfaffian
+\begin{equation}\label{eq:pf}
+ \Phi=a^{10}+b^6+b^{16}a^4
+      =\Tr(b^5)+c(1+\Tr b).
+\end{equation}
+To see the second equality substitute $a=b+b^{16}+c$. The terms independent
+of $c$ reduce to $b^5+b^{10}+b^{20}+b^9+b^{18}$, and the terms involving
+$c$ are $c(1+b+b^2+b^4+b^8+b^{16})$. Since the determinant is the
+square of the Pfaffian, rank four is equivalent to $\Phi=1$.
+
+\subsection{Parity with a common radical}
+
+A common nonzero radical vector can be scaled to $1$ without changing
+$V_5$. Extend the tuple by zero to all of $K$ and use the degree-$<32$
+polynomial representatives $a,b,c$. The exponents in
+\eqref{eq:moments} run through $0,\ldots,12$ and $0,\ldots,20$.
+As $P_K'=1$, \eqref{eq:grs} gives $\deg a\le18$ and $\deg b\le10$.
+In $b^{16}$ the positive exponents $2j$ reduce after powering to $j$,
+and $2j+1$ to $16+j$, so $\deg c\le20$.
+Since $c^2=c$ as functions, coefficients along a doubling orbit are
+successive squares. The chain $19,7,14,28$ makes the coefficient of
+$X^{19}$ zero, and it could only have come from $b_7^{16}$, where
+$b_j=[X^j]b$. Thus $b_7=0$.
+
+Sum \eqref{eq:pf} over $K$. Both $c$ and $cb$ sum to zero by degree,
+and $c\Tr b=\Tr(cb)$ pointwise. Only degree $31$ in $b^5$ could
+contribute. For $0\le i,j\le10$, $i+4j=31$ has just the solutions
+$(7,6)$ and $(3,7)$, so this coefficient also vanishes.
+This proves parity, even when some local ranks are below four.
+
+\subsection{Three explicit tuples}
+
+Use the following forms on the indicated inputs, where
+$y=x^2+x$ and $B(a,b)$ acts on both inputs in the same coordinates.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ccll}
+\toprule
+$D$ & input & $a$ & $b$\\
+\midrule
+$K\setminus\{0,1\}$ & $f(x)$ & $b+b^{16}+\Tr(y^3)$ & $y^5+y^4$\\
+$K^*$ & $f(x)/x$ & $x^6+x^7+x^{12}+x^{14}+x^{18}$
+ & $x^9+x^{10}+x^{12}+x^{14}$\\
+$K$ & $f(x)$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Length 30.}
+The reduced polynomials are
+\[
+ a=x^{16}+x^6+x^5+x^4+x^3+x,\qquad
+ b=x^{10}+x^9+x^8+x^6+x^5+x^4.
+\]
+Both vanish on the omitted pair, so the moment products have degree at
+most $30$ and vanish in sum. For the rank, $\Tr y=0$ and reduction
+under doubling of exponents modulo $31$ gives
+\begin{align*}
+ \Tr(b^5)&=\Tr(y^7+y^3+y^{11}+y^5),\\
+ \Tr(y^3)\Tr(y^5)&=\sum_{i=0}^4\Tr(y^{3+5\cdot2^i})
+                 =\Tr(y+y^3+y^{15}).
+\end{align*}
+With $\Tr b=\Tr(y^5)$, \eqref{eq:pf} reduces to
+$\Tr(y+y^3+y^5+y^7+y^{11}+y^{15})$.
+The six doubling orbits partition $1,\ldots,30$, so the result is
+$\sum_{j=1}^{30}y^j=1$ whenever $y\ne0,1$. Zero occurs only at the
+omitted points and $\Tr(1)=1$ rules out $y=1$.
+
+\paragraph{Length 31.}
+In the displayed coordinates, $a+b+b^{16}=\Tr(x^5)$ on $K^*$.
+Here is a small polynomial identity checking the rank without choosing
+a field basis. In $\F_2[X]/(X^{31}+1)$, write
+$I=\{6,7,12,14,18\}$ and $J=\{9,10,12,14\}$.
+For finite sets of integers define $[uI+vJ]$ by retaining residues
+of $ui+vj$ of odd multiplicity among ordered pairs $(i,j)\in I\times J$.
+Squaring termwise and cancelling pairs of equal residues gives
+\begin{align*}
+ [2I+8I]&=\{0,1,2,3,6,10,12,13,14,15,16,18,24,25,27,29,30\},\\
+ [2J+4J]&=\{4,10,12,18,22,23,25,27\},\\
+ [16J+4I]&=\{1,2,3,4,6,13,14,15,16,22,23,24,29,30\}.
+\end{align*}
+Their symmetric difference is $\{0\}$, giving $a^2 a^8+b^2 b^4+b^{16}a^4=1$.
+On ordinary inputs $f(x)$ the coefficients are $a/x^3,b/x^5$, respectively.
+All exponents after multiplication in the moment tests lie in $[3,27]$
+and $[4,29]$. None is a multiple of $31$, proving commutation.
+The change of input turns the ordinary radical generator $x$ into $1$
+and turns $V_5$ into the Laurent space spanned by $X^{-1},1,X,X^2,X^3$.
+This is why the parity argument on $V_5$ does not apply in those coordinates.
+
+\paragraph{Length 32.}
+The first twist alone has radical $\F_2$ and the moments through
+degree $12$ vanish over $K$.
+
+\subsection{Logical words of weight six}
+
+In the ordinary coordinates the three radical polynomials are $1,X,1$.
+Lemma~\ref{lem:kernel} gives rank $24$ and stabilizer weight at least
+$n-8$. For explicit logical words use $\F_2[u]/(u^5+u^2+1)$, encoding
+$\sum x_i u^i$ by $\sum x_i2^i$. In the following table the coefficient
+at $x$ is $t_x=4/P_L'(x)$ in this encoding, with $4$ denoting $u^2$.
+The last column gives the binary projection rank on $L$.
+\begin{center}
+\begin{tabular}{ccc c}
+\toprule
+$n$ & $L$ in order & $(t_x)_{x\in L}$ & rank\\
+\midrule
+30 & $2,3,4,5,6,7$ & $11,11,31,31,20,20$ & 21\\
+31 & $1,2,3,4,5,6$ & $11,29,22,22,29,11$ & 22\\
+32 & $0,1,2,3,4,5$ & $20,20,31,31,11,11$ & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+One checks $\Tr(t_xz_x)=0$ in every entry. For example at length $31$
+the arguments of the trace are the six products $x t_x$. The rank
+column follows by subtracting $5-\dim_{\F_2}\langle t_xz_x:x\in L\rangle$
+from $24$ using Lemma~\ref{lem:support}. Thus each support carries a
+nonzero dual word and no stabilizer. Together with Theorem~\ref{thm:main}
+this proves Theorem~\ref{thm:quartics}.
+
+\section{Local endomorphisms and equivalence}\label{sec:rigidity}
+
+For a binary label space $C\subseteq\bigoplus_x W_x$ put
+\[
+ \mathcal E(C)=
+ \{(A_x)_x:\ A_x\in\operatorname{End}_{\F_2}(W_x),\
+                         (\bigoplus_x A_x)C\subseteq C\}.
+\]
+We compare row spaces by permutations of the sites and arbitrary
+invertible binary maps at individual sites. Such a transformation
+conjugates these algebras. This relation includes local symplectic
+changes, but a general binary change need not preserve a given
+commutator pairing.
+
+\begin{theorem}\label{thm:end}
+If $r\ge2$, $n>M/2+2(r-1)$ and $z_x=z(x)$ on $D$ for some $z\in V_r$,
+then $\mathcal E(C)=\F_2 I$. This holds independently of commutation.
+\end{theorem}
+\begin{proof}
+Identify $W_x$ with $z_x^2H_0$ by $L_x(v)=v^2+z_xv$,
+where $H_0=\ker\Tr$. For a member of $\mathcal E(C)$ write
+\[
+ A_x L_x(v)=\sum_{i=0}^{m-1}p_i(x)v^{2^i}.
+\]
+These linearized polynomial representations exist and are unique
+by the root bound and the binary parameter count $m^2$.
+For $v=\lambda x^j$ with $0\le j<r$, the left side, as a function on
+$D$, has a polynomial representative of degree at most $2(r-1)$.
+Indeed the resulting word belongs to $C$, so has the form $g^2+zg$
+for $g\in V_r$. Taking a binary basis of $\lambda$'s gives an
+invertible matrix $(\lambda^{2^i})$ by the same root bound.
+Consequently $p_i(x)x^{2^i j}$ has a representative of degree at most
+$2(r-1)$ for every $i,j$.
+
+Start at $j=0$ with this representative of $p_i$. Multiplying the
+representative at $j$ by $X^{2^i}$ gives degree at most
+$2(r-1)+M/2<n$. It therefore equals the representative at $j+1$
+as a polynomial when $j+1<r$. Iteration gives
+$\deg p_i+2^i(r-1)\le2(r-1)$ for nonzero $p_i$.
+Thus $p_i=0$ for $i\ge2$ and $p_1$ is constant. Substitution of $z_x$
+forces $p_0(x)=p_1z_x$. Hence every block is multiplication by the
+same $p_1$. Since $p_1H_0\subseteq H_0$, trace nondegeneracy gives
+$p_1\in\F_2$.
+\end{proof}
+
+In particular all three quartic row spaces and the examples of
+Section~\ref{sec:two} satisfying the length hypothesis admit no larger
+binary extension field acting by scalars, even after the stated changes.
+Such an action would conjugate into $\mathcal E(C)$. A splitting into
+two independent codes on complementary local summands would likewise
+supply a nontrivial idempotent. These tests do not cover unrestricted
+unitary equivalence. The assertion concerns the image itself and need
+not persist after additional checks.
+
+\subsection{How far the single-twist exclusion extends}
+
+Suppose $n=M-o$, $o\in\{1,2\}$, and consider a row space of rank
+$mr-1$ whose projections onto every $r$ sites are onto, with at least
+one nonsurjective projection onto $r+1$ sites. Both properties survive
+our equivalence relation. If $r\le8-o$ or $m=5$, this space cannot be
+equivalent to a commuting full single-twist image of \emph{any} generalized
+Reed--Solomon parent over $K$, even on a projective evaluation set.
+
+Indeed a parent of dimension $r'<r$ supplies at most $mr'<mr-1$ rows,
+and $r'>r$ would force all the indicated projections to be onto.
+For $r'=r$, represent the evaluations by homogeneous polynomials
+in two variables of degree $r-1$ over $K$. A projective change sending
+a missing point to infinity is invertible on this space of forms.
+Dehomogenization leaves ordinary evaluations with a nonzero multiplier
+$\lambda_x$ at each site. It is absorbed into the twist coefficient
+as $\lambda_x^{1+\ell}$. Theorem~\ref{thm:main} now contradicts the rank.
+This argument applies to the length-$30$ and length-$31$ quartics and
+the examples with $m=9,11$ above by their logical supports. It does
+not exclude starting with fewer rows and adding unrelated checks.
+
+\subsection{Grouping binary symbols}
+
+Each symplectic four-space splits as two binary symplectic planes.
+Thus each quartic code can be viewed as a binary stabilizer with the
+$2n$ qubits grouped into pairs. There is no general exclusion of such
+a description. There is, however, a restriction on every such splitting.
+For a fixed splitting the binary distance is between six and eight.
+Indeed binary weight dominates grouped weight, and every nonzero
+stabilizer has binary weight at least $n-8$. If the binary distance
+were at least nine, distinct weight-four Pauli labels would have
+distinct syndromes, since their differences have weight at most eight.
+But $3^4\binom{60}{4}>2^{24}$. This is impossible with $24$ checks.
+In particular the grouped distance six cannot be inferred just by
+halving a binary distance of at least eleven and rounding up. It uses
+the arrangement of the pairs. This argument is for symplectic splittings
+and does not classify binary codes with a chosen pairing of their sites.
+
+\section{Verification and limitations}
+
+Section~\ref{sec:obstruction} uses only finite-field calculations. The existence
+proof in Lemma~\ref{lem:plane} also uses the cited affine curve bound.
+The accompanying Python program checks the finite examples with exact
+arithmetic. For Sections~\ref{sec:extension} (at $m=7$) and~\ref{sec:quartics}
+it builds binary matrices and checks rank, commutation and logical membership.
+It also solves the quartic endomorphism equations and checks Pfaffian
+parity by polarization. For the larger examples it verifies the local
+ranks, moments and logical trace conditions. Their global ranks follow
+from Lemma~\ref{lem:kernel}. The computations rely on the program and
+Python interpreter. No proof requires an exhaustive code search.
+
+The general obstruction assumes a common exponent on the full parent.
+Beyond the quartic mixing bound we leave open the effect of varying the
+exponent by site. The eight-point criterion concerns the square twist,
+and the affine construction gives a sufficient degree range. Neither
+gives a universal upper bound on stabilizer distance.
+
+\paragraph{Code and data availability.}
+The \LaTeX{} source and the Python replay program with its complete
+expected output are in the GitHub repository
+\href{https://github.com/Brsanch/trace-quotient-stabilizers}{Brsanch/trace-quotient-stabilizers}.
+The code is released under the MIT license and the manuscript under CC BY 4.0.
+
+\paragraph{Use of AI tools.}
+AI tools assisted with drafting, code for the exact computations, literature
+search and critical reading. The author checked the arguments, ran the
+computations and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{bgk}
+T.~P. Berger, C.~T. Gueye and J.~B. Klamti,
+Generalized subspace subcodes with application in cryptology,
+\emph{IEEE Trans. Inform. Theory} \textbf{65} (2019), no.~8, 4641--4657.
+\doi{10.1109/TIT.2019.2909872}.
+
+\bibitem{be}
+J. Bierbrauer and Y. Edel,
+Quantum twisted codes,
+\emph{J. Combin. Des.} \textbf{8} (2000), no.~3, 174--188.
+\doi{10.1002/(SICI)1520-6610(2000)8:3<174::AID-JCD3>3.0.CO;2-T}.
+
+\bibitem{carlet}
+C. Carlet,
+On the vector subspaces of $\F_{2^n}$ over which the multiplicative
+inverse function sums to zero,
+\emph{Des. Codes Cryptogr.} \textbf{93} (2025), no.~4, 1237--1254.
+\doi{10.1007/s10623-024-01531-6}.
+
+\bibitem{ch}
+C. Carlet and X.-D. Hou,
+More on the sum-freedom of the multiplicative inverse function,
+\emph{Des. Codes Cryptogr.} \textbf{93} (2025), no.~11, 4981--4997.
+\doi{10.1007/s10623-025-01712-x}.
+
+\bibitem{cg}
+J.~S. Chahal and S.~R. Ghorpade,
+Carlitz--Wan conjecture for permutation polynomials and Weil bound
+for curves over finite fields,
+\emph{Finite Fields Appl.} \textbf{54} (2018), 366--375.
+\doi{10.1016/j.ffa.2018.07.006}.
+
+\bibitem{dl}
+R. Dastbasteh and P. Lison\v{e}k,
+Additive twisted codes: new distance bounds and infinite families of
+quantum codes, \emph{Des. Codes Cryptogr.} \textbf{93} (2025), no.~6, 1687--1724.
+\doi{10.1007/s10623-024-01552-1}.
+
+\bibitem{dg}
+P. Delsarte and J.-M. Goethals,
+Alternating bilinear forms over $\mathrm{GF}(q)$,
+\emph{J. Combin. Theory Ser. A} \textbf{19} (1975), no.~1, 26--50.
+\doi{10.1016/0097-3165(75)90090-4}.
+
+\bibitem{gq}
+R. Gow and R. Quinlan,
+Galois extensions and subspaces of alternating bilinear forms with special
+rank properties, \emph{Linear Algebra Appl.} \textbf{430} (2009),
+nos.~8--9, 2212--2224. \doi{10.1016/j.laa.2008.11.021}.
+
+\bibitem{hms}
+M. Hattori, R.~J. McEliece and G. Solomon,
+Subspace subcodes of Reed--Solomon codes,
+\emph{IEEE Trans. Inform. Theory} \textbf{44} (1998), no.~5, 1861--1880.
+\doi{10.1109/18.705564}.
+
+\bibitem{ketkar}
+A. Ketkar, A. Klappenecker, S. Kumar and P.~K. Sarvepalli,
+Nonbinary stabilizer codes over finite fields,
+\emph{IEEE Trans. Inform. Theory} \textbf{52} (2006), no.~11, 4892--4914.
+\doi{10.1109/TIT.2006.883612}.
+
+\bibitem{li}
+Y. Li, Y. Su, S. Zhu, S. Li and M. Shi,
+Several classes of Galois self-orthogonal MDS codes and related applications,
+\emph{Finite Fields Appl.} \textbf{91} (2023), 102267.
+\doi{10.1016/j.ffa.2023.102267}.
+
+\bibitem{mc}
+G. McGuire, Quantum MDS codes with $d>q+1$,
+preprint (2026), \href{https://arxiv.org/abs/2612.17724v1}{arXiv:2612.17724v1}.
+
+\bibitem{rains}
+E.~M. Rains, Nonbinary quantum codes,
+\emph{IEEE Trans. Inform. Theory} \textbf{45} (1999), no.~6, 1827--1832.
+\doi{10.1109/18.782103}.
+
+\bibitem{vk}
+K. Vedenev and Y. Kosolapov, Cryptanalysis of Ivanov--Krouk--Zyablov
+cryptosystem, in \emph{Code-Based Cryptography}, J.-C. Deneuville (ed.),
+Lecture Notes in Computer Science \textbf{13839}, Springer, Cham, 2023,
+137--153. \doi{10.1007/978-3-031-29689-5_8}.
+\end{thebibliography}
+\end{document}

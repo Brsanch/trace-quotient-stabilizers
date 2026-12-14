@@ -6,6 +6,8 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 python3 -I -B verify.py >"$tmp/results.txt"
 diff -u expected.txt "$tmp/results.txt"
+python3 -I -B check_distance.py >"$tmp/distance.txt"
+diff -u expected_distance.txt "$tmp/distance.txt"
 export SOURCE_DATE_EPOCH=1797249600
 export FORCE_SOURCE_DATE=1
 for n in init settle 1 2 3
@@ -45,5 +47,5 @@ if grep -q '??' "$tmp/new.txt"; then
     echo "Unresolved PDF reference" >&2
     exit 1
 fi
-shasum -a 256 -c SHA256SUMS
+if command -v shasum >/dev/null 2>&1; then shasum -a 256 -c SHA256SUMS; else sha256sum -c SHA256SUMS; fi
 echo "Replay matches, three clean TeX passes, references resolved, checksums verified."

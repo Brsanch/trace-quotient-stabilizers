@@ -163,7 +163,7 @@ dimension of $C$, before any further checks are added.
 Each $W_x$ is isometric to $\F_q^2$ with pairing
 $\operatorname{Tr}_{q/2}(uv'+u'v)$, by choosing symplectic bases.
 An isotropic $C$ of rank $b$ defines a stabilizer of Hilbert dimension
-$2^{sn-b}$ \cite{ketkar}. Indeed the $sn$ binary Pauli pairs have this
+$2^{sn-b}$ \cite{crss,ketkar}. Indeed the $sn$ binary Pauli pairs have this
 commutator pairing. Lift a basis of $C$ to commuting Hermitian involutions.
 The projector onto their common $+1$ eigenspace is their group average,
 whose trace comes entirely from the identity. A Pauli label commutes
@@ -700,7 +700,7 @@ coefficients are needed.
 Quartic evaluation over $\F_{32}$ gives pure $\code{n,n-12,6}{4}$
 for $n=30,31,32$. At $30$ and $31$ every commuting realization of rank $24$ in this model has
 at least $36-n$ sites at which both twist coefficients are nonzero.
-With a common radical, the number of sites of rank four in any commuting
+With a common nonzero radical vector, the number of sites of rank four in any commuting
 tuple of forms is even. In particular the length-$31$ construction must
 move the radical in the ordinary evaluation coordinates.
 \end{theorem}
@@ -844,7 +844,7 @@ $n$ & $L$ in order & $(t_x)_{x\in L}$ & rank\\
 One checks $\Tr(t_xz_x)=0$ in every entry. For example at length $31$
 the arguments of the trace are the six products $x t_x$. The rank
 column follows by subtracting $5-\dim_{\F_2}\langle t_xz_x:x\in L\rangle$
-from $24$ using Lemma~\ref{lem:support}. Thus each support carries a
+from $4|L|=24$ using Lemma~\ref{lem:support}. Thus each support carries a
 nonzero dual word and no stabilizer. Together with Theorem~\ref{thm:main}
 this proves Theorem~\ref{thm:quartics}.
 
@@ -907,7 +907,7 @@ not persist after additional checks.
 Suppose $n=M-o$, $o\in\{1,2\}$, and consider a row space of rank
 $mr-1$ whose projections onto every $r$ sites are onto, with at least
 one nonsurjective projection onto $r+1$ sites. Both properties survive
-our equivalence relation. If $r\le8-o$ or $m=5$, this space cannot be
+our equivalence relation. If $2\le r\le8-o$, or $m=5$ and $r\ge2$, this space cannot be
 equivalent to a commuting full single-twist image of \emph{any} generalized
 Reed--Solomon parent over $K$, even on a projective evaluation set.
 
@@ -959,16 +959,33 @@ exponent by site. The eight-point criterion concerns the square twist,
 and the affine construction gives a sufficient degree range. Neither
 gives a universal upper bound on stabilizer distance.
 
+\paragraph{Comparison with published tables.}
+On 14 December 2026 the online tables of additive quantum codes
+\cite{grassl} list, for the ququart parameters $\code{n,n-12}{4}$ with
+$n=30,31,32$, a lower bound of $5$ and an upper bound of $6$ on the
+distance. Theorem~\ref{thm:quartics} gives pure distance six, which meets
+the tabulated upper bound. The script \texttt{check\_distance.py} in the
+repository rechecks this without using the interpolation proof. It takes
+the generator rows that the replay program constructs and confirms that
+they determine a nondegenerate alternating form at each site, that the
+$24$ independent generators commute, and, by exhaustive search over all
+sets of five sites, that no nonzero word of the dual is supported on them.
+It also finds a dual word of weight six on a support that carries no
+nonzero stabilizer. We have not searched the
+literature for earlier codes with these parameters, and a table can lag the
+literature, so we make no claim of priority.
+
 \paragraph{Code and data availability.}
-The \LaTeX{} source and the Python replay program with its complete
-expected output are in the GitHub repository
+The \LaTeX{} source, the Python replay program with its complete
+expected output and the distance check \texttt{check\_distance.py} are in the GitHub repository
 \href{https://github.com/Brsanch/trace-quotient-stabilizers}{Brsanch/trace-quotient-stabilizers}.
 The code is released under the MIT license and the manuscript under CC BY 4.0.
 
 \paragraph{Use of AI tools.}
-AI tools assisted with drafting, code for the exact computations, literature
-search and critical reading. The author checked the arguments, ran the
-computations and takes responsibility for the content.
+OpenAI Codex assisted with drafting, code for the exact computations,
+literature search and critical reading, and Google Gemini (through
+Antigravity) gave an independent critical review of the draft. The author checked the arguments, ran the computations and
+takes responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{bgk}
@@ -982,6 +999,12 @@ J. Bierbrauer and Y. Edel,
 Quantum twisted codes,
 \emph{J. Combin. Des.} \textbf{8} (2000), no.~3, 174--188.
 \doi{10.1002/(SICI)1520-6610(2000)8:3<174::AID-JCD3>3.0.CO;2-T}.
+
+\bibitem{crss}
+A.~R. Calderbank, E.~M. Rains, P.~W. Shor and N.~J.~A. Sloane,
+Quantum error correction via codes over $\mathrm{GF}(4)$,
+\emph{IEEE Trans. Inform. Theory} \textbf{44} (1998), no.~4, 1369--1387.
+\doi{10.1109/18.681315}.
 
 \bibitem{carlet}
 C. Carlet,
@@ -1020,6 +1043,11 @@ R. Gow and R. Quinlan,
 Galois extensions and subspaces of alternating bilinear forms with special
 rank properties, \emph{Linear Algebra Appl.} \textbf{430} (2009),
 nos.~8--9, 2212--2224. \doi{10.1016/j.laa.2008.11.021}.
+
+\bibitem{grassl}
+M. Grassl, Bounds on the minimum distance of additive quantum codes,
+online tables, \href{https://www.codetables.de/QECC/}{codetables.de/QECC},
+accessed 14 December 2026.
 
 \bibitem{hms}
 M. Hattori, R.~J. McEliece and G. Solomon,

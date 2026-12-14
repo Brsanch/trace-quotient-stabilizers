@@ -1,0 +1,3 @@
+n=30 k=18: 24 independent commuting generators, 142506 five-site supports checked, none carries a nonzero dual word; a weight-6 dual word exists on sites (0, 1, 2, 3, 4, 5). Pure distance 6.
+n=31 k=19: 24 independent commuting generators, 169911 five-site supports checked, none carries a nonzero dual word; a weight-6 dual word exists on sites (0, 1, 2, 3, 4, 5). Pure distance 6.
+n=32 k=20: 24 independent commuting generators, 201376 five-site supports checked, none carries a nonzero dual word; a weight-6 dual word exists on sites (0, 1, 2, 3, 4, 5). Pure distance 6.

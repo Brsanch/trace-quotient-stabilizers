@@ -10,6 +10,7 @@ authors:
     affiliation: "Independent Researcher"
 date-released: "2026-12-14"
 license: MIT
+doi: 10.5281/zenodo.25221513
 repository-code: "https://github.com/Brsanch/trace-quotient-stabilizers"
 keywords:
   - stabilizer codes

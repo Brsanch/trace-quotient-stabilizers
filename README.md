@@ -68,4 +68,4 @@ The CertBounds registry of quantum code bounds is at <https://brsanch.github.io/
 
 ## Release and licenses
 
-Preprint. Code (`verify.py`, `check_distance.py`, `scripts/`) is under the MIT license ([LICENSE](LICENSE)). The manuscript is under CC BY 4.0 ([LICENSE-PAPER](LICENSE-PAPER)). File checksums are in [SHA256SUMS](SHA256SUMS), which the gate verifies. Cite with [CITATION.cff](CITATION.cff).
+Preprint. Code (`verify.py`, `check_distance.py`, `scripts/`) is under the MIT license ([LICENSE](LICENSE)). The manuscript is under CC BY 4.0 ([LICENSE-PAPER](LICENSE-PAPER)). File checksums are in [SHA256SUMS](SHA256SUMS), which the gate verifies. Zenodo DOI: [10.5281/zenodo.25221513](https://doi.org/10.5281/zenodo.25221513). Repository: github.com/Brsanch/trace-quotient-stabilizers. Cite with [CITATION.cff](CITATION.cff).
